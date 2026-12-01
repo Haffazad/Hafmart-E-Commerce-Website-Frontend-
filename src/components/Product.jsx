@@ -19,7 +19,7 @@ const Product = () => {
           `http://localhost:8080/hafmart/product/${id}`
         );
         setProduct(response.data);
-        if (response.data.imageName) {
+        if (response.data.productImage?.imageName) {
           fetchImage();
         }
       } catch (error) {
@@ -72,7 +72,7 @@ const Product = () => {
         <img
           className="left-column-img"
           src={imageUrl}
-          alt={product.productImage?.imageName}
+          alt={product.productImage?.imageName || "Product Image"}
         />
 
         <div className="right-column">
@@ -84,7 +84,7 @@ const Product = () => {
           </div>
 
           <div className="product-price">
-            <span>{"$" + product.productPrice}</span>
+            <span>{"#" + product.productPrice}</span>
             <button
               className={`cart-btn ${
                 !product.available ? "disabled-btn" : ""

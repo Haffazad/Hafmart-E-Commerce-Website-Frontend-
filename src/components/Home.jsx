@@ -22,7 +22,7 @@ const Home = ({ selectedCategory }) => {
           data.map(async (product) => {
             try {
               const response = await axios.get(
-                `http://localhost:8080/hafmart/product/${product.id}/image`,
+                `http://localhost:8080/hafmart/product/${product.productId}/image`,
                 { responseType: "blob" }
               );
               const imageUrl = URL.createObjectURL(response.data);
@@ -71,7 +71,7 @@ const Home = ({ selectedCategory }) => {
           </h2>
         ) : (
           filteredProducts.map((product) => {
-            const { productId, productBrand, productName, productPrice, available, imageUrl } =
+            const { productId, productBrand: { brandName }, productName, productPrice, available, imageUrl } =
               product;
             const cardStyle = {
               width: "18rem",
@@ -83,7 +83,7 @@ const Home = ({ selectedCategory }) => {
               <div
                 className="card mb-3"
                 style={{
-                  width: "18rem",
+                  width: "18.5rem",
                   height: "24rem",
                   boxShadow: "rgba(0, 0, 0, 0.24) 0px 2px 3px",
                   backgroundColor: available ? "#fff" : "#ccc",
@@ -140,7 +140,7 @@ const Home = ({ selectedCategory }) => {
                         {productName.toUpperCase()}
                       </h5>
                       <i className="card-brand" style={{ fontStyle: "italic" }}>
-                        {"~ " + productBrand}
+                        {"~ " + brandName}
                       </i>
                     </div>
                     <div>
